@@ -1,0 +1,518 @@
+
+/* =========================================
+   1. PENGATURAN DASAR
+   ========================================= */
+
+/* Mengatur ukuran elemen */
+* {
+    box-sizing: border-box;
+}
+
+/* Mengatur tampilan dasar seluruh halaman */
+body {
+    margin: 0;
+    background: #fff0f5;
+    color: #3d1a2e;
+    font-family: Arial, sans-serif;
+}
+
+
+/* =========================================
+   2. CONTAINER DAN HEADER
+   ========================================= */
+
+.container {
+    max-width: 1120px;
+    margin: auto;
+    padding: 28px 24px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 800;
+    color: #c2185b;
+}
+
+.brand span,
+h1 span {
+    color: #f48fb1;
+}
+
+.date,
+.muted,
+.hint,
+footer {
+    color: #ad6480;
+}
+
+
+/* =========================================
+   3. BAGIAN INTRO DAN TOTAL TUGAS
+   ========================================= */
+
+.intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 42px 0 26px;
+}
+
+.small-title {
+    color: #e91e8c;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 34px;
+    margin: 8px 0;
+}
+
+.total-box {
+    background: #fff;
+    padding: 17px 25px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(240, 98, 146, 0.1);
+}
+
+.total-box strong {
+    display: block;
+    font-size: 27px;
+    color: #c2185b;
+}
+
+.total-box span {
+    font-size: 12px;
+    color: #ad6480;
+}
+
+
+/* =========================================
+   4. FORM TAMBAH DAN EDIT TUGAS
+   ========================================= */
+
+.form-card {
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(240, 98, 146, 0.1);
+}
+
+h2 {
+    font-size: 17px;
+    margin: 0 0 15px;
+}
+
+.task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Baris bawah form */
+.task-form .form-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Mengatur tampilan umum kolom input */
+input {
+    border: 1px solid #f8bbd9;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+}
+
+/* Membuat input teks mengisi ruang tersedia */
+input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Mengatur tampilan tombol */
+button {
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 17px;
+    background: #e91e8c;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c2185b;
+}
+
+.cancel {
+    padding: 12px;
+    color: #e91e8c;
+    text-decoration: none;
+}
+
+.hint {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+/* Textarea deskripsi di form */
+textarea {
+    width: 100%;
+    border: 1px solid #f8bbd9;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+    min-height: 72px;
+    color: #3d1a2e;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #e91e8c;
+}
+
+/* Deskripsi di kartu tugas */
+.task-desc {
+    font-size: 12px;
+    color: #7b4f65;
+    margin: 7px 0 4px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   5. FORM PENCARIAN TUGAS
+   ========================================= */
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 18px;
+    margin-bottom: 25px;
+    background: #fce4ec;
+    padding: 10px;
+    border-radius: 12px;
+    flex-wrap: wrap;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #f8bbd9;
+    border-radius: 10px;
+    background: white;
+    font-size: 14px;
+}
+
+.search-form input[type="text"]:focus {
+    outline: none;
+    border-color: #f48fb1;
+}
+
+.search-form button {
+    flex-shrink: 0;
+    padding: 13px 22px;
+}
+
+.search-reset {
+    padding: 12px;
+    color: #e91e8c;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.search-reset:hover {
+    color: #c2185b;
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   6. BOARD DAN KOLOM STATUS TUGAS
+   ========================================= */
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.column {
+    background: #fce4ec;
+    border-radius: 16px;
+    padding: 15px;
+    min-height: 300px;
+}
+
+.column-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.column-title h2 {
+    margin: 0;
+}
+
+.column-title span {
+    background: white;
+    border-radius: 20px;
+    padding: 4px 10px;
+    color: #c2185b;
+}
+
+.task-list {
+    min-height: 230px;
+    border-radius: 12px;
+    transition: background .15s, outline .15s;
+}
+
+.task-list.drag-over {
+    background: rgba(233, 30, 140, 0.08);
+    outline: 2px dashed #e91e8c;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   7. KARTU TUGAS
+   ========================================= */
+
+.task {
+    background: white;
+    border-radius: 13px;
+    padding: 15px;
+    margin-bottom: 11px;
+    box-shadow: 0 3px 12px rgba(240, 98, 146, 0.1);
+    cursor: grab;
+}
+
+.task:active {
+    cursor: grabbing;
+}
+
+.task.dragging {
+    opacity: .45;
+}
+
+.task-date {
+    font-size: 12px;
+    color: #ad6480;
+    margin: 10px 0;
+}
+
+
+/* =========================================
+   8. TOMBOL EDIT DAN HAPUS
+   ========================================= */
+
+.task-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.task-actions a,
+.delete {
+    font-size: 12px;
+    color: #e91e8c;
+    text-decoration: none;
+    background: none;
+    padding: 0;
+}
+
+.task-actions form {
+    margin: 0;
+}
+
+.task-actions .delete {
+    color: #e53935;
+}
+
+
+/* =========================================
+   9. PESAN KOSONG DAN FOOTER
+   ========================================= */
+
+.empty {
+    color: #f06292;
+    font-size: 13px;
+    text-align: center;
+    padding: 25px 5px;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+    margin: 35px 0 10px;
+}
+
+
+/* =========================================
+   10. REKAP TAHUNAN
+   ========================================= */
+
+.rekap-tahunan-container {
+    max-width: 1120px;
+    margin: auto;
+    padding: 28px 24px;
+}
+
+.rekap-tahunan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.rekap-tahunan-header h1 {
+    margin: 0 0 8px;
+    color: #3d1a2e;
+}
+
+.rekap-tahunan-header p {
+    color: #ad6480;
+    margin: 0;
+    font-size: 14px;
+}
+
+.pilih-tahun {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pilih-tahun a {
+    background: #fce4ec;
+    color: #c2185b;
+    text-decoration: none;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.pilih-tahun a:hover {
+    background: #f8bbd9;
+}
+
+.tahun-aktif {
+    color: #c2185b;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Grid 12 bulan */
+.rekap-bulan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+/* Kartu setiap bulan */
+.rekap-bulan-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(240, 98, 146, 0.1);
+}
+
+.rekap-bulan-card h3 {
+    color: #c2185b;
+    font-size: 16px;
+    margin: 0 0 15px;
+}
+
+/* Jumlah setiap status */
+.rekap-status {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.rekap-status span:last-child {
+    font-weight: bold;
+}
+
+.status-todo {
+    color: #c58a25;
+}
+
+.status-progress {
+    color: #4789d5;
+}
+
+.status-done {
+    color: #299b68;
+}
+
+
+/* =========================================
+   11. RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    /* Board menjadi satu kolom */
+    .board {
+        grid-template-columns: 1fr;
+    }
+
+    .intro {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .date {
+        font-size: 12px;
+    }
+
+    .search-form {
+        align-items: stretch;
+    }
+
+    /* Rekap tahunan menjadi dua kolom */
+    .rekap-bulan-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+
+    .rekap-tahunan-container {
+        padding: 20px 15px;
+    }
+
+    /* Rekap tahunan menjadi satu kolom */
+    .rekap-bulan-grid {
+        grid-template-columns: 1fr;
+    }
+}
